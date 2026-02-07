@@ -1,0 +1,64 @@
+<section class="flex flex-col justify-center items-center py-[96px] px-[32px] w-full md:h-[1260px] 2xl:h-[876px]"
+    aria-label="Featured Highlights">
+    <div class="flex flex-col items-start gap-[48px] w-full md:max-w-[704px] 2xl:max-w-[1542px]">
+        <header class="flex flex-col items-start gap-[24px] w-full">
+            <h2
+                class="w-full font-inter font-bold text-[30px] leading-[32px] md:text-[48px] md:leading-[58px] text-black">
+                Lorem ipsum dolor sit amet consectetur adipiscing elit Ut et.
+            </h2>
+            <p class="w-full font-inter font-normal text-[16px] leading-[24px] text-black">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna.
+                Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae
+                mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum
+                eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet. Pellentesque commodo lacus at
+                sodales sodales. Quisque sagittis orci ut diam condimentum, vel euismod erat placerat. In iaculis arcu
+                eros, eget tempus orci facilisis id.
+            </p>
+        </header>
+        <div class="flex flex-row items-start gap-[32px] w-full overflow-x-auto pb-4" role="region"
+            aria-label="Carousel">
+            <ng-container *ngFor="let item of items">
+                <ng-container *ngTemplateOutlet="carouselCardTemplate; context: { $implicit: item }"></ng-container>
+            </ng-container>
+        </div>
+    </div>
+</section>
+
+<ng-template #carouselCardTemplate let-item>
+    <article
+        class="relative flex justify-center items-center shrink-0 rounded-[8px] overflow-hidden w-[284px] h-[378px] md:w-[360px] md:h-[480px] 2xl:w-[361.5px] 2xl:h-[482px]">
+        <img [src]="item.image" [alt]="item.title" class="w-full h-full object-cover absolute inset-0 z-0">
+
+        <div
+            class="absolute left-0 bottom-0 flex flex-col justify-between items-start p-[16px] w-full h-[175px] bg-gradient-to-b from-transparent to-black z-10">
+            <div class="flex flex-col items-start gap-[8px] w-[252px] md:w-[304px] shrink-0">
+                <h3
+                    class="w-[190px] h-[38px] font-inter font-bold text-[30px] leading-[38px] text-white overflow-hidden text-ellipsis">
+                    {{ item.title }}
+                </h3>
+
+                <p
+                    class="font-inter font-normal text-[16px] leading-[24px] text-white w-[252px] h-[48px] line-clamp-2 md:w-[304px] md:h-[24px] md:line-clamp-1 overflow-hidden text-ellipsis">
+                    {{ item.description }}
+                </p>
+            </div>
+
+            <div class="flex flex-row items-end gap-[4px] w-[129px] shrink-0">
+                <span class="w-[101px] h-[24px] font-inter font-bold text-[16px] leading-[24px] text-white">
+                    {{ item.subtitle }}
+                </span>
+
+                <div class="w-[24px] h-[24px] relative" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 13V3" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M8 9L12 13L16 9" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path opacity="0.5" d="M20 12V17C20 18.6569 18.6569 20 17 20H7C5.34315 20 4 18.6569 4 17V12"
+                            stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </article>
+</ng-template>
