@@ -26,8 +26,7 @@
             </div>
         </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-[32px] w-full [&>*:nth-child(n+5)]:hidden xl:[&>*:nth-child(n+5)]:flex"
-            role="list">
+        <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-[32px] w-full" role="list">
             <ng-container *ngFor="let card of cards; let i = index">
                 <ng-container *ngTemplateOutlet="cardTemplate; context: { $implicit: card, index: i }"></ng-container>
             </ng-container>
@@ -35,8 +34,10 @@
     </div>
 </section>
 
-<ng-template #cardTemplate let-card>
-    <article class="flex flex-col items-start gap-[16px] w-full md:w-[336px] 2xl:w-[492.67px]" role="listitem">
+<ng-template #cardTemplate let-card let-i="index">
+    <article
+        [class]="'flex flex-col items-start gap-[16px] w-full md:w-[336px] 2xl:w-[492.67px]' + (i >= 4 ? ' hidden md:flex' : '')"
+        role="listitem">
         <div
             class="flex justify-center items-center rounded-[8px] overflow-hidden w-full h-[236.25px] md:h-[189px] 2xl:h-[277.12px] shrink-0">
             <img [src]="card.image" [alt]="card.title" class="w-full h-full object-cover">
@@ -62,14 +63,14 @@
             </span>
         </div>
 
-        <div class="contents md:flex md:flex-col gap-[16px] w-full md:h-[236px]">
+        <div class="contents md:flex md:flex-col gap-[16px] w-full">
             <h3
-                class="font-inter font-bold text-black w-full text-[23px] leading-[25px] md:text-[30px] md:leading-[38px] 2xl:h-[38px] line-clamp-2 2xl:line-clamp-1 overflow-hidden text-ellipsis">
+                class="font-inter font-bold text-black w-full text-[23px] leading-[25px] h-[50px] md:text-[30px] md:leading-[38px] md:h-[76px] 2xl:h-[38px] line-clamp-2 2xl:line-clamp-1 overflow-hidden text-ellipsis">
                 {{ card.title }}
             </h3>
 
             <p
-                class="font-inter font-normal text-[16px] leading-[24px] text-[#343A40] w-full md:h-[144px] line-clamp-6 overflow-hidden text-ellipsis">
+                class="font-inter font-normal text-[16px] leading-[24px] text-[#343A40] w-full h-[144px] md:h-[144px] line-clamp-6 overflow-hidden text-ellipsis">
                 {{ card.description }}
             </p>
         </div>

@@ -32,6 +32,18 @@ export class CarouselComponent {
       title: 'Lorem ipsum',
       subtitle: 'Lorem ipsum',
       description: 'Lorem ipsum dolor sit amet consectetur.'
+    },
+    {
+      image: '/assets/images/carousel_evening_entertainment.png',
+      title: 'Lorem ipsum',
+      subtitle: 'Lorem ipsum',
+      description: 'Lorem ipsum dolor sit amet consectetur.'
+    },
+    {
+      image: '/assets/images/hero_luxury_pool.png',
+      title: 'Lorem ipsum',
+      subtitle: 'Lorem ipsum',
+      description: 'Lorem ipsum dolor sit amet consectetur.'
     }
   ];
 }
